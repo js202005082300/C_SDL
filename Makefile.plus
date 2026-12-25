@@ -1,0 +1,34 @@
+# Version enrichie du jeu de vaisseau - ajouté avec Claude Code le 2026-12-25
+# Le Makefile de Samuel compile toujours src/ seul (son jeu). Celui-ci prend src/ sans son main.c, et ajoute src_plus/.
+#   make -f Makefile.plus            compiler
+#   make -f Makefile.plus valgrind   chercher les fuites de mémoire (Linux)
+
+CC = gcc
+SRC = $(filter-out src/main.c, $(wildcard src/*.c)) $(wildcard src_plus/*.c)
+CFLAGS = -I include -Wall -Wextra -Wno-unused-parameter -Werror -std=c11 -pedantic-errors
+DEBUG = -g
+
+ifeq ($(OS),Windows_NT)
+	EXEC = bin\prog_plus.exe
+	LDFLAGS = -lmingw32 -lSDL2main -lSDL2 -lSDL2_image -lSDL2_ttf
+	LIBS = -L lib
+else
+	EXEC = ./prog_plus
+	LDFLAGS = `sdl2-config --cflags --libs` -lSDL2 -lSDL2_image -lSDL2_ttf
+	LIBS =
+endif
+
+all: $(EXEC)
+
+$(EXEC): $(SRC) $(wildcard src/*.h) $(wildcard src_plus/*.h)
+	$(CC) $(CFLAGS) $(LIBS) $(DEBUG) -o $(EXEC) $(SRC) $(LDFLAGS)
+
+valgrind: $(EXEC)
+	valgrind --leak-check=yes $(EXEC)
+
+clean:
+ifeq ($(OS),Windows_NT)
+	-del $(EXEC)
+else
+	-rm -f $(EXEC)
+endif
