@@ -23,6 +23,8 @@ L'ordre peut changer selon mes questions.
 
 ## Installer les outils
 
+> Pas à pas complet pour Linux, avec l'envoi de mes cours : [GIT.md](GIT.md)
+
 ### Linux, ou Windows avec WSL (conseillé pour ce cours)
 
 Sous Windows, ouvrir PowerShell en administrateur, lancer `wsl --install`, redémarrer, puis ouvrir Ubuntu.
