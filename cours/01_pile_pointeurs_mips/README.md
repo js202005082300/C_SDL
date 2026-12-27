@@ -7,10 +7,12 @@
 + [4. Lire le langage machine](#4-lire-le-langage-machine)
 + [5. La pile sert à revenir](#5-la-pile-sert-à-revenir)
 + [6. Trois processeurs, un seul C](#6-trois-processeurs-un-seul-c)
++ [7. Le pont avec mon cours FCO](#7-le-pont-avec-mon-cours-fco)
 + [À moi de coder](#à-moi-de-coder)
 + [À retenir](#à-retenir)
 
 > Notes liées : C 011 pointeurs, C 019 listes, Architecture 04 mémoire virtuelle et 06 registres.
+> Cours UNamur : FCO (IHDCB142), chapitre 2 ; TP 1 et 2.
 
 ## La question
 
@@ -27,6 +29,7 @@ e = e->next;
 |`entite.h`|mon `Entity`, sans la SDL|
 |`adresses.c`|montre la pile, le tas et les décalages|
 |`compter.c`, `compter.s`|la même fonction en C et en MIPS|
+|`spim_compter.s`|la même leçon pour SPIM et QtSpim|
 |`main.c`|appelle l'une ou l'autre sans voir la différence|
 |`exercice.c`, `exercice.s`|à moi de coder|
 
@@ -169,6 +172,35 @@ Les programmes Arduino (`.ino`) deviennent donc de l'AVR, pas du MIPS. Mais le Y
 
 > gcc écrit les registres MIPS par leur numéro : `$4` est `$a0`, `$2` est `$v0`, `$31` est `$ra`.
 > Il place aussi une instruction utile dans le *delay slot* (`addiu $2,$2,1` après `bne`) : sa boucle est plus courte que la mienne.
+
+## 7. Le pont avec mon cours FCO
+
+**Lancer** : `make spim` (une seule fois avant : `sudo apt install spim`, ou `qtspim` pour voir les registres et la pile dans une fenêtre). Il doit afficher deux fois `3`.
+
+**À faire dans QtSpim** : avancer avec F10 dans `compterRec` et regarder `$sp` descendre de 4 à chaque appel, puis remonter.
+
+|partie de la leçon|chapitre 2, diapositives|
+|-|-|
+|2. décalages et `lw`|10 à 14|
+|3. boucle|48|
+|4. format I, langage machine|29 à 35|
+|4. édition des liens|104 à 108|
+|5. `jal`, `$ra`, pile|56 à 66|
+|registres|62 et 143|
+|pour la suite : tableaux et pointeurs|123 à 126|
+
+Le même MIPS, mais deux outils et quelques différences :
+
+|sujet|SPIM (mon cours)|gcc et qemu (cette leçon)|
+|-|-|-|
+|après un saut|rien de spécial|l'instruction suivante s'exécute (*delay slot*) ; l'assembleur ajoute un `nop`|
+|cadre de pile|juste la place utile : 4 octets|multiple de 8, avec 16 octets réservés : 24|
+|`main`|je l'écris en MIPS|il est écrit en C|
+|affichage|`syscall`|`printf`|
+
+`subi` n'existe pas dans le SPIM que j'ai essayé (version 8.0) : écrire `addi $sp, $sp, -4`. C'est d'ailleurs ce que fait le processeur, qui n'a pas de soustraction immédiate.
+
+Autre surprise : ce même SPIM **se bloque sur un accent**, même dans un commentaire. `spim_compter.s` n'en contient donc aucun.
 
 ## À moi de coder
 

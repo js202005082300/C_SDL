@@ -6,20 +6,22 @@ La méthode est toujours la même : **prédire, lancer, comprendre, coder soi-m�
 
 ||leçon|ce que j'y revois|notes de départ
 -|:-|:-|:-
-|:arrow_forward:|[1. Pile, pointeurs et MIPS](01_pile_pointeurs_mips/README.md)|pile, tas, `->`, registres, appel de fonction|C 008, 011, 015, 019 ; Architecture 04, 06
+|:arrow_forward:|[1. Pile, pointeurs et MIPS](01_pile_pointeurs_mips/README.md)|pile, tas, `->`, registres, appel de fonction|C 008, 011, 015, 019 ; Architecture 04, 06 ; FCO chapitre 2
 
 ## Idées pour la suite
 
 L'ordre peut changer selon mes questions.
 
-+ 2. Le pointeur de pointeur : réparer `freeDeadEntity()` de `src/structs.c`
-+ 3. Compiler proprement : préprocesseur, `.o`, édition des liens, réparer le `Makefile`
-+ 4. Utiliser une bibliothèque : `-I`, `-L`, `-l`, statique ou dynamique, la SDL2
-+ 5. Déboguer : gdb et Valgrind
-+ 6. Le jeu : saut et gravité (dans la liste ToDo du dépôt)
-+ 7. Arduino : registres de l'AVR, `volatile`, opérations sur les bits
-+ 8. Un programme C sur le processeur MIPS de l'Arduino Yún
-+ 9. OpenGL : une fenêtre SDL, un premier triangle
+||leçon|cours UNamur
+-|:-|:-
+2|Le pointeur de pointeur : réparer `freeDeadEntity()` de `src/structs.c`|FCO chapitre 2 (tableaux et pointeurs)
+3|Compiler proprement : préprocesseur, `.o`, édition des liens, réparer le `Makefile`|FCO chapitre 2 (traduire et lancer un programme)
+4|Déboguer avec gdb, Valgrind et AddressSanitizer : faire revivre Jumping Banana|Programmation (IHDCB132)
+5|Utiliser une bibliothèque : `-I`, `-L`, `-l`, statique ou dynamique|FCO chapitre 2 (bibliothèques dynamiques)
+6|Le jeu : saut et gravité|
+7|OpenGL : de GLUT (Jumping Banana) à la SDL|Programmation (IHDCB132)
+8|Arduino : registres de l'AVR, `volatile`, opérations sur les bits|FCO chapitre 2 (opérations logiques)
+9|Un programme C sur le processeur MIPS de l'Arduino Yún|FCO
 
 ## Installer les outils
 
@@ -33,7 +35,7 @@ Sous Windows, ouvrir PowerShell en administrateur, lancer `wsl --install`, redé
 sudo apt update
 sudo apt install git build-essential gdb valgrind                       # gcc, make, débogage
 sudo apt install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev          # les jeux
-sudo apt install gcc-mips-linux-gnu qemu-user gcc-avr avr-libc          # MIPS et Arduino
+sudo apt install gcc-mips-linux-gnu qemu-user spim gcc-avr avr-libc     # MIPS et Arduino
 ```
 
 ### Windows sans WSL (les jeux seulement)

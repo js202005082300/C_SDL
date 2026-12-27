@@ -24,6 +24,10 @@ c: build/main_c
 mips: build/main_mips
 	$(MIPS_RUN) ./build/main_mips
 
+# Le simulateur de mon cours FCO
+spim:
+	spim -file spim_compter.s
+
 # Le langage machine : à gauche les nombres, à droite leur traduction
 machine: build/compter_mips.o
 	mips-linux-gnu-objdump -d $<
@@ -73,4 +77,4 @@ build/exo_mips: test_exercice.c exercice.s entite.h | build
 clean:
 	rm -rf build
 
-.PHONY: all adresses c mips machine trois exo-c exo-mips clean
+.PHONY: all adresses c mips spim machine trois exo-c exo-mips clean

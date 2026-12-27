@@ -56,7 +56,7 @@ git pull
 ## 3. Travailler sur une leçon
 
 ```bash
-sudo apt install gcc-mips-linux-gnu qemu-user gcc-avr avr-libc     # une seule fois
+sudo apt install gcc-mips-linux-gnu qemu-user spim gcc-avr avr-libc     # une seule fois
 
 cd ~/Projets/C_SDL
 git restore prog player.save
